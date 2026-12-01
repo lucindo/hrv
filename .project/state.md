@@ -20,6 +20,7 @@ Optional: dedupe the three copy-paste tick schedulers in `src/audio/nkCueSynth.t
 - Dependabot closes its own superseded security PRs once the fixed versions land on `main` — never close them by hand.
 - `feat/kp-practice` stays local — never push or merge it without an explicit ask.
 - Transitive OSV findings fixable within the parent's range go lock-only via `npm update`, even past the minimum fixed version — never add an `overrides` entry to pin the minimum.
+- Transitive OSV findings whose fix lies outside the parent's range (a major jump, or no fix) stay open for upstream — never force them via `overrides`.
 
 # hazards
 - `.github/workflows/deploy.yml`: dropping `[skip ci]` from the commit-back or adding a `push: branches` trigger creates a deploy loop.
